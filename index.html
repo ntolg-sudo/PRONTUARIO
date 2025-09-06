@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prontuario Interactivo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #e9f2f9, #fdfdfd);
+      color: #333;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+    /* Portada */
+    #portada {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .logo {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+    #portada h1 {
+      font-size: 42px;
+      color: #1f3c88;
+      margin: 5px 0;
+    }
+    #portada h2 {
+      font-size: 20px;
+      font-weight: normal;
+      color: #555;
+      margin: 10px 0 20px 0;
+    }
+    .integrantes {
+      max-width: 600px;
+      margin: 10px auto;
+      padding: 15px;
+      border: 2px solid #1f3c88;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    .integrantes h3 {
+      color: #1f3c88;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .integrantes ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .integrantes li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .integrantes li:last-child {
+      border-bottom: none;
+    }
+    .nombre {
+      font-weight: 500;
+      color: #333;
+      margin: 0;
+    }
+    .carnet {
+      font-weight: 600;
+      color: #1f3c88;
+    }
+    .btn-entrar, .btn-volver-portada {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #4CAF50;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      margin-top: 12px;
+    }
+    .btn-entrar:hover, .btn-volver-portada:hover {
+      background: #45a049;
+    }
+    /* Menú */
+    #menu h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    #menu p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu a {
+      display: block;
+      width: 280px;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .menu a:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+    }
+    /* Botón seleccionado */
+    .menu a.seleccionado {
+      background: #1f3c88;
+      color: #fff;
+    }
+    /* Visor PDF a pantalla completa */
+    #visor-pdf {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 9999;
+      flex-direction: column;
+    }
+    #framePDF {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+    #btn-volver-pdf {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 10px;
+      align-self: flex-start;
+      transition: background 0.3s ease;
+    }
+    #btn-volver-pdf:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Portada -->
+  <section id="portada">
+    <img src="https://i.imgur.com/wio3qs9.png" alt="Logo de Guate Audit Consultores" class="logo">
+    <h1>Guate Audit Consultores</h1>
+    <h2>Grupo No. 1 Sección N</h2>
+
+    <div class="integrantes">
+      <h3>Integrantes</h3>
+      <ul>
+        <li><span class="nombre">Nelson Manuel Tol González</span> <span class="carnet">1937-19-16260</span></li>
+        <li><span class="nombre">Marvin Alexander Escobar Ramos</span> <span class="carnet">1937-19-18313</span></li>
+        <li><span class="nombre">Maria Elena Najarro Avila</span> <span class="carnet">1937-19-13960</span></li>
+        <li><span class="nombre">Kevin López</span> <span class="carnet">1937-19-15143</span></li>
+        <li><span class="nombre">Kimberly Janeth Pérez Velasquez</span> <span class="carnet">1937-19-11070</span></li>
+        <li><span class="nombre">Kelyn Andrea García Morales</span> <span class="carnet">1937-18-11749</span></li>
+      </ul>
+    </div>
+
+    <a href="#" class="btn-entrar">Entrar al Prontuario</a>
+  </section>
+
+  <!-- Menú -->
+  <section id="menu" style="display:none;">
+    <h1>📚 Prontuario Interactivo</h1>
+    <p>Seleccione un documento para abrir:</p>
+
+    <div class="menu">
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1XeDVGhJNeQQlJ9pVVdlsn6V4kIC-s1yo/preview')">NIA 220 Obtención de Información Para Evaluación de Cliente</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1wStVWumbjy-RBD3h_hpWjfdTYJEPVME4/preview')">Declaración de Independencia al Incio y Final de Auditoría</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1N4Fk9wXizqjdgBqi3typQYviTIlmvHuU/preview')">Cuestionario de Control Interno</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1E5BSzozpDc7ulM9nfpKQXyd_4QtwTduq/preview')">Póliticas y Procedimientos Sobre el CI</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1JF2Bm6vmIAvQKcor3EeehG9rnkJcCrIS/preview')">Cumplimiento de Conrol de Calidad de la Firma</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1JyaGK2830slKMn7Khv5zilDJCjxu_4Wg/preview')">Cuestionario de Autoevaluación</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1Tso7TdnszdthiMkV-gQ8ZGyz69kOvrTh/preview')">NIA 300 Estrategia Global de Auditoría</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1vichND_m3oGwK9tLqu8JWCmsTsLjbweh/preview')">Plan de Auditoría</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1cudg4onpQUF8hik6F7enC98xQE8MDawn/preview')">NIA 240 Programa y Cuestionario Sobre Requerimientos Respecto a Fraude</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/18V7UcV4rFYvVML3kH_SFNxBdHtEoCuHc/preview')">Acta o Discusión del Equipo</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/17eyXZTjHlsW0rBFHKWAd3JzAkz0ngmon/preview')">NIA 210 Solicitud de Auditoría</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1fcnm-DejuXiWucUnY_H2Lqynp5dgEIRt/preview')">Propuesta de Servicio de Auditoría</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1uyJzekmxvKJb6RG5chuElAtmqZPjWr1u/preview')">Aceptación del Encargo</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1x5JBRlDJJIXDBoeBd3Uck7SG85h85hvq/preview')">NIA 320 Determinación de la Importancia Relativa</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1egQgIdBjiTXOGZFSEnHY28Tq1vkEO7b1/preview')">NIA 315 Valoración de Riesgos de Incorrecciones Materiales</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1NJLx3T_7nnLv89l8vlTrUxQtuCX4pqzI/preview')">NIA 230 Estados Financieros de la Entidad</a>  
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1o3Oie52NhdAALWuCasDgXKJ114cFIekr/preview')">Documentación Adicional Requerida por NIAS</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1TNN5BV9AtOYz4zO6ty434dosM-l9OKkz/preview')">NIA 570 Memorando de Negocio en Marcha</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1ihmG3WxbuaXm5pzYFNUs88dN0fG-mXDm/preview')">NIA 580 Manifestaciones Escritas Gobierno o Dirección</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1D-_V-EmpL7pKri9RdtB1-I71pXN-kYvx/preview')">NIA 250 Actas de Discusiones Leyes y Reglamentos</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1rvPLX7kZoGieuFfGTMVsC4qBditom7d-/preview')">NIA 505 Confirmaciones Bancarias</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1S-zmSiZUWr5osgnu79LrYCF2sWqSKX2k/preview')">Confirmaciones Positivas</a> 
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1-paiJMsurDqWcoBovA4FNDTQpPBU3Vaf/preview')">Confirmaciones Negativos</a>
+      <a href="#" onclick="mostrarPDF(this,'https://drive.google.com/file/d/1dRf_q-0L54qUTAfA847sZGwzFB2-kBca/preview')">NIA 510 Memorando Acredite Trabajo Inicial de Auditoría</a>
+    </div>
+
+    <button class="btn-volver-portada" onclick="volverPortada()">⬅ Volver a la Portada</button>
+  </section>
+
+  <!-- Visor PDF a pantalla completa -->
+  <div id="visor-pdf">
+    <button id="btn-volver-pdf" onclick="volverMenu()">⬅ Regresar al Menú</button>
+    <iframe id="framePDF" src=""></iframe>
+  </div>
+
+  <script>
+    let ultimoBoton = null;
+
+    // Mostrar menú al entrar desde portada
+    document.querySelector('.btn-entrar').addEventListener('click', function() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('menu').style.display = 'flex';
+    });
+
+    function mostrarPDF(boton, url) {
+      ultimoBoton = boton;
+
+      // Quitar clase seleccionado de todos los botones
+      document.querySelectorAll(".menu a").forEach(link => {
+        link.classList.remove("seleccionado");
+      });
+
+      // Agregar clase seleccionado al botón actual
+      boton.classList.add("seleccionado");
+
+      document.getElementById("framePDF").src = url;
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("visor-pdf").style.display = "flex";
+    }
+
+    function volverMenu() {
+      document.getElementById("framePDF").src = "";
+      document.getElementById("visor-pdf").style.display = "none";
+      document.getElementById("menu").style.display = "flex";    
+
+      if (ultimoBoton) {
+        setTimeout(() => {
+          ultimoBoton.scrollIntoView({behavior: "instant", block: "center"});
+        }, 50);
+      }
+    }
+
+    function volverPortada() {
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("portada").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
